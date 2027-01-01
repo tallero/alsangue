@@ -45,7 +45,7 @@ setproctitle(name)
 hidden = lambda f : f.startswith('.')
 
 def ls(dir):
-    """Returns non hidden files in a dir
+    """Returns non-hidden files in a dir
 
     Args:
         dir (str): path of the dir to be read
