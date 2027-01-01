@@ -120,39 +120,75 @@ def save(soup, file):
         f.close()
 
 class Sitemap:
-    def __init__(self, path):
+    def __init__(self,
+                 path):
         code = """<?xml version="1.0" encoding="UTF-8"?><urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset> """
         self.path = path
-        self.soup = BeautifulSoup(code, 'xml')
-        self.urlset = self.soup.find('urlset')
+        self.soup = BeautifulSoup(
+                      code,
+                      'xml')
+        self.urlset = self.soup.find(
+                        'urlset')
 
-    def add_url(self, loc, lastmod=None, locales={}, changefreq='monthly', priority='0.5'):
-        soup = BeautifulSoup('', 'lxml')
-        url = soup.new_tag('url')
-        self.urlset.append(url)
-
-        loc_tag = soup.new_tag('loc')
-        loc_tag.append(loc)
-        url.append(loc_tag)
-
+    def add_url(self,
+                loc,
+                lastmod=None,
+                locales={},
+                changefreq='monthly',
+                priority='0.5'):
+        soup = BeautifulSoup(
+                 '',
+                 'lxml')
+        url = soup.new_tag(
+                'url')
+        self.urlset.append(
+          url)
+        loc_tag = soup.new_tag(
+                    'loc')
+        loc_tag.append(
+          loc)
+        url.append(
+          loc_tag)
         if lastmod != None:
-            lastmod_tag = soup.new_tag('lastmod')
-            lastmod_tag.append(lastmod)
-            url.append(lastmod_tag)
-
+          lastmod_tag = soup.new_tag(
+                          'lastmod')
+          lastmod_tag.append(
+            lastmod)
+          url.append(
+            lastmod_tag)
         for code in locales.keys():
-            url.append(BeautifulSoup("", 'xml').new_tag('xhtml:link', attrs={'rel':'alternate', 'hreflang':code, 'href':locales[code]}))
-
-        changefreq_tag = soup.new_tag('changefreq')
-        changefreq_tag.append(changefreq)
-        url.append(changefreq_tag)
-
-        priority_tag = soup.new_tag('priority')
-        priority_tag.append(priority)
-        url.append(priority_tag)
+            url.append(
+              BeautifulSoup(
+                "",
+                'xml').new_tag(
+                'xhtml:link',
+                attrs={
+                  'rel':
+                    'alternate',
+                  'hreflang':
+                    code,
+                  'href':
+                    locales[code] } ) )
+        changefreq_tag = soup.new_tag(
+          'changefreq')
+        changefreq_tag.append(
+          changefreq)
+        url.append(
+          changefreq_tag)
+        priority_tag = soup.new_tag(
+          'priority')
+        priority_tag.append(
+          priority)
+        url.append(
+          priority_tag)
 
     def save(self):
-        save(self.soup.prettify(encoding='utf-8'), join(self.path, "sitemap.xml"))
+        save(
+          self.soup.prettify(
+            encoding='utf-8'),
+          join(
+            self.path,
+            "sitemap.xml"))
 
 class Builder:
     """Builds the website
